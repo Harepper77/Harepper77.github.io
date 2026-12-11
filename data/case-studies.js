@@ -144,7 +144,7 @@ const caseStudiesData = {
 
   iotfactory: {
     id: 'iotfactory',
-    year: '2021–2025',
+    year: '2021–2026',
     title: { en: 'IoT Factory — Dashboards for the physical world', es: 'IoT Factory — Dashboards para el mundo físico' },
     subtitle: { en: 'Four years as the only designer of an IoT company', es: 'Cuatro años como único diseñador de una empresa de IoT' },
     kicker: { en: 'IoT · Operational Dashboards', es: 'IoT · Dashboards operativos' },
