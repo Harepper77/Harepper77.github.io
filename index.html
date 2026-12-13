@@ -13,6 +13,13 @@
   <link rel="stylesheet" href="css/styles.css" />
   <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png" />
   <link rel="icon" type="image/png" sizes="512x512" href="images/favicon-512.png" />
+  <!-- Analítica sin cookies (GoatCounter). Si se entra directo a un caso (#case/<id>), se cuenta como /case/<id> -->
+  <script>
+    window.goatcounter = {
+      path: function (p) { return location.hash.indexOf('#case/') === 0 ? '/' + location.hash.slice(1) : p; }
+    };
+  </script>
+  <script data-goatcounter="https://harepper.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>
 
@@ -661,7 +668,14 @@
       const m = location.hash.match(/^#case\/(\w+)$/);
       if (m && caseStudiesData[m[1]]) openCS(m[1]); else hideCS();
     }
-    window.addEventListener('hashchange', routeCS);
+    window.addEventListener('hashchange', () => {
+      routeCS();
+      // Cuenta cada caso que se abre como su propia página: /case/<id>
+      const m = location.hash.match(/^#case\/(\w+)$/);
+      if (m && caseStudiesData[m[1]] && window.goatcounter && window.goatcounter.count) {
+        window.goatcounter.count({ path: '/case/' + m[1], title: 'Case: ' + m[1] });
+      }
+    });
     routeCS();
 
     // Cerrar con ESC
