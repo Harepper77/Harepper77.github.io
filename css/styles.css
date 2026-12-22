@@ -221,7 +221,7 @@ p:last-child { margin-bottom: 0; }
 .cards-gallery { width: 100%; position: relative; flex: 1; }
 .cards-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(6, 1fr);
   gap: 1.5rem;
   padding: 1.5rem;
   height: 600px;
@@ -252,6 +252,14 @@ p:last-child { margin-bottom: 0; }
   transition: border-color .25s, background .25s, transform .3s var(--ease), box-shadow .3s;
 }
 .card[hidden] { display: none; }
+/* Casos ampliados: 2 por fila; otros proyectos: 3 por fila */
+.cards-grid > .card { grid-column: span 2; }
+.cards-grid > .card--main { grid-column: span 3; }
+.cards-subhead {
+  grid-column: 1 / -1; margin: 1.5rem 0 0; padding-top: 1.5rem;
+  border-top: 1px solid var(--line-soft);
+  font-size: .72rem; font-weight: 400; letter-spacing: .22em; text-transform: uppercase; color: var(--accent);
+}
 .card--featured { border-color: rgba(201,168,76,.2); background: var(--surface-mid); }
 .card:hover {
   transform: translateY(-4px);
@@ -714,6 +722,7 @@ a.card__cta { text-decoration: none; }
   .timeline__period { padding-top: 0; }
   /* 2 columnas en tablet */
   .cards-grid { grid-template-columns: repeat(2, 1fr); }
+  .cards-grid > .card, .cards-grid > .card--main { grid-column: span 1; }
 
   /* Modal tablet adjustments (1024px–900px) */
   .cs-modal__content { width: 85%; max-width: 1000px; }
