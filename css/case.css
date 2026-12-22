@@ -1,0 +1,164 @@
+/* ─── CASE STUDY PAGE ─────────────────────────────────────────
+   Plantilla del mockup de Figma "Use Cases" (frame de 1402 px).
+   Hereda tokens de styles.css (--accent, --fb, --ease…).
+   ──────────────────────────────────────────────────────────── */
+:root {
+  --cs-w:        1402px;
+  --cs-bg:       #000;
+  --cs-band-1:   #161616;
+  --cs-band-2:   #212121;
+  --cs-gold:     #c9a84c;
+  --cs-body:     #d8cfc1;
+  --cs-frame:    #ddc9a3;
+  --cs-f-title:  'EB Garamond', 'Cormorant Garamond', Georgia, serif;
+  --cs-f-label:  'Inter', -apple-system, sans-serif;
+  --cs-f-kicker: 'Noto Sans', 'Inter', sans-serif;
+}
+
+body.case-page { background: var(--cs-bg); }
+
+/* Barra superior */
+.cs-bar {
+  position: sticky; top: 0; z-index: 20;
+  background: rgba(0,0,0,.86);
+  backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--line-soft);
+}
+.cs-bar__inner {
+  width: min(100% - 2rem, var(--cs-w)); margin: 0 auto;
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  padding: .85rem 16px;
+}
+.cs-bar a, .cs-bar button {
+  font: 500 .85rem/1 var(--fb); color: var(--text-muted);
+  background: none; border: 0; cursor: pointer; padding: .4rem 0;
+  transition: color .2s;
+}
+.cs-bar a:hover, .cs-bar button:hover,
+.cs-bar a:focus-visible, .cs-bar button:focus-visible { color: var(--cs-gold); }
+.cs-bar :focus-visible { outline: 2px solid var(--cs-gold); outline-offset: 4px; border-radius: 2px; }
+.cs-bar__lang span { color: var(--cs-gold); }
+
+/* Contenedor */
+.cs-page {
+  width: min(100%, var(--cs-w)); margin: 0 auto;
+  padding: 36px 0 80px;
+}
+
+/* Encabezado */
+.cs-head {
+  display: flex; flex-direction: column; gap: 16px;
+  padding: 24px 16px;
+}
+.cs-head__kicker {
+  margin: 0; font: 700 14px/normal var(--cs-f-kicker);
+  text-transform: uppercase; color: var(--cs-gold);
+}
+.cs-head__title {
+  margin: 0; font: 400 42px/40px var(--cs-f-title); color: #fff;
+}
+.cs-head__subtitle {
+  margin: 0; font: 700 12px/normal var(--cs-f-label);
+  text-transform: uppercase; color: #fff;
+}
+
+/* Snapshot */
+.cs-snapshot {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 400px));
+  gap: 24px 51px; margin: 0;
+  padding: 24px 16px; background: var(--cs-band-1);
+}
+.cs-snapshot dt {
+  font: 500 16px/.9 var(--cs-f-label); color: var(--cs-gold);
+}
+.cs-snapshot dd {
+  margin: 15px 0 0; font: 400 14px/1.55 var(--fb); color: #fff;
+}
+
+/* Imágenes 1402×686 */
+.cs-figure {
+  margin: 0; aspect-ratio: 1402 / 686; overflow: hidden;
+  background: var(--cs-frame);
+}
+.cs-figure img { width: 100%; height: 100%; object-fit: cover; }
+.cs-figure--placeholder {
+  display: grid; place-items: center; text-align: center;
+  padding: 24px; position: relative;
+}
+.cs-figure--placeholder::before {
+  content: ''; position: absolute; inset: 16px;
+  border: 1.5px dashed rgba(60,45,20,.35);
+}
+.cs-figure__ph-label {
+  font: 700 12px/1.4 var(--cs-f-label); text-transform: uppercase;
+  letter-spacing: .08em; color: rgba(60,45,20,.6); margin: 0 0 8px;
+}
+.cs-figure__ph-text {
+  font: 400 clamp(16px, 2vw, 24px)/1.3 var(--cs-f-title); color: #3c2d14; margin: 0;
+  max-width: 36ch;
+}
+
+/* Filas de dos columnas */
+.cs-row {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px; padding: 24px 16px;
+}
+.cs-row--single { grid-template-columns: minmax(0, 691px); padding: 16px; }
+.cs-row--tone-1 { background: var(--cs-band-1); }
+.cs-row--tone-2 { background: var(--cs-band-2); }
+
+.cs-block h2 {
+  margin: 0; font: 400 16px/.9 var(--cs-f-label);
+  text-transform: uppercase; color: var(--cs-gold);
+}
+.cs-block__body {
+  margin-top: 29px; font: 400 14px/1.55 var(--fb); color: var(--cs-body);
+}
+.cs-block__body p { margin: 0; }
+.cs-block__body ul { margin: 0; padding-left: 21px; list-style: disc; }
+.cs-block__body p + ul { margin-top: .6em; }
+.cs-block__body strong { font-weight: 700; color: var(--cs-body); }
+.cs-block__body a { color: var(--cs-gold); text-decoration: underline; text-underline-offset: 2px; }
+.cs-block__body a:hover { color: #fff; }
+.cs-block__body a:focus-visible { outline: 2px solid var(--cs-gold); outline-offset: 2px; }
+
+/* Navegación entre casos */
+.cs-nav {
+  display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+  padding: 48px 16px 0; border-top: 1px solid var(--line-soft); margin-top: 48px;
+}
+.cs-nav a {
+  display: flex; flex-direction: column; gap: .35rem; max-width: 46%;
+  color: #fff; transition: color .2s;
+}
+.cs-nav a:last-child { text-align: right; margin-left: auto; }
+.cs-nav small {
+  font: 500 12px/1 var(--cs-f-label); text-transform: uppercase;
+  letter-spacing: .06em; color: var(--cs-gold);
+}
+.cs-nav span { font: 400 22px/1.15 var(--cs-f-title); }
+.cs-nav a:hover span, .cs-nav a:focus-visible span { color: var(--cs-gold); }
+.cs-nav a:focus-visible { outline: 2px solid var(--cs-gold); outline-offset: 4px; }
+
+.cs-missing { padding: 120px 16px; text-align: center; color: var(--text-muted); }
+.cs-index { list-style: none; padding: 0; margin: 0 0 32px; display: grid; gap: 14px; }
+.cs-index a { font: 400 28px/1.2 var(--cs-f-title); color: #fff; }
+.cs-index a:hover, .cs-index a:focus-visible { color: var(--cs-gold); }
+.cs-missing > p > a { color: var(--cs-gold); }
+
+/* Responsivo */
+@media (max-width: 1000px) {
+  .cs-snapshot { grid-template-columns: 1fr; }
+  .cs-row { grid-template-columns: 1fr; gap: 32px; }
+  .cs-row--single { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .cs-page { padding-top: 16px; }
+  .cs-head__title { font-size: 34px; line-height: 1.05; }
+  .cs-block__body, .cs-snapshot dd { font-size: 15px; }
+  .cs-figure--placeholder { aspect-ratio: 4 / 3; }
+  .cs-nav a { max-width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}

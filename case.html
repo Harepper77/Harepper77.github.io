@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Case study | Héctor Armenta</title>
+  <meta name="description" content="Case study by Héctor Armenta, Senior Product Designer." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=EB+Garamond&family=Inter:wght@400;500;700&family=Noto+Sans:wght@700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/case.css" />
+  <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="512x512" href="images/favicon-512.png" />
+  <script>
+    // Analítica sin cookies (GoatCounter): cada caso cuenta como /case/<id>
+    window.goatcounter = {
+      path: function () {
+        var id = new URLSearchParams(location.search).get('id');
+        return id ? '/case/' + id : '/case';
+      }
+    };
+  </script>
+  <script data-goatcounter="https://harepper.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body class="case-page">
+
+  <header class="cs-bar">
+    <div class="cs-bar__inner">
+      <a href="./#case-studies" id="cs-back">← Héctor Armenta</a>
+      <button type="button" class="cs-bar__lang" id="cs-lang" onclick="toggleLang()"></button>
+    </div>
+  </header>
+
+  <main class="cs-page" id="cs-root" aria-live="polite"></main>
+
+  <script src="data/case-pages.js"></script>
+  <script>
+  (function () {
+    const UI = {
+      en: { back: '← Héctor Armenta', other: 'Español', prev: 'Previous case', next: 'Next case',
+            pending: 'Image pending', missing: 'This case study does not exist.', home: 'Back to the portfolio' },
+      es: { back: '← Héctor Armenta', other: 'English', prev: 'Caso anterior', next: 'Caso siguiente',
+            pending: 'Imagen pendiente', missing: 'Este caso de estudio no existe.', home: 'Volver al portafolio' },
+    };
+
+    const params = new URLSearchParams(location.search);
+    const id = params.get('id');
+    let lang = params.get('lang') || localStorage.getItem('ha-lang') || 'en';
+    if (lang !== 'es') lang = 'en';
+
+    // Texto seguro + **negritas** + [texto](url)
+    const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const md = (s) => esc(s)
+      .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+      .replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
+
+    function figure(img, ui, eager) {
+      if (!img) return '';
+      if (img.placeholder) {
+        return `<figure class="cs-figure cs-figure--placeholder" role="img" aria-label="${esc(ui.pending + ': ' + img.placeholder[lang])}">
+          <div><p class="cs-figure__ph-label">${ui.pending}</p><p class="cs-figure__ph-text">${esc(img.placeholder[lang])}</p></div>
+        </figure>`;
+      }
+      // Archivo único (p. ej. images/cases/sief/hero.png): se usa tal cual
+      if (/\.(jpe?g|png|webp|avif|gif)$/i.test(img.src)) {
+        return `<figure class="cs-figure"><img src="${img.src}" width="1402" height="686" alt="${esc(img.alt[lang])}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" /></figure>`;
+      }
+      // Sin extensión: par <src>-1x.jpg (1402 px) + <src>.jpg (2804 px)
+      return `<figure class="cs-figure">
+        <img src="${img.src}-1x.jpg" srcset="${img.src}-1x.jpg 1402w, ${img.src}.jpg 2804w"
+             sizes="(max-width: 1402px) 100vw, 1402px" width="1402" height="686"
+             alt="${esc(img.alt[lang])}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" />
+      </figure>`;
+    }
+
+    function block(sec) {
+      if (!sec) return '';
+      const paras = (sec.p || []).map((t) => `<p>${md(t)}</p>`).join('');
+      const list = sec.list ? `<ul>${sec.list.map(([b, rest]) =>
+        `<li>${b ? `<strong>${md(b)}</strong> ` : ''}${md(rest)}</li>`).join('')}</ul>` : '';
+      return `<section class="cs-block"><h2>${esc(sec.label)}</h2><div class="cs-block__body">${paras}${list}</div></section>`;
+    }
+
+    function render() {
+      const ui = UI[lang];
+      const root = document.getElementById('cs-root');
+      document.documentElement.lang = lang;
+      document.documentElement.setAttribute('data-lang', lang);
+      const langBtn = document.getElementById('cs-lang');
+      langBtn.innerHTML = lang === 'en' ? '<span>EN</span> / ES' : 'EN / <span>ES</span>';
+      langBtn.setAttribute('aria-label', ui.other);
+
+      const data = casePages[id];
+      if (!data) {
+        document.title = 'Héctor Armenta';
+        const list = casePageOrder.map((k) => `<li><a href="case.html?id=${k}">${esc(casePages[k][lang].title.replace(/\.$/, ''))}</a></li>`).join('');
+        root.innerHTML = `<div class="cs-missing"><p>${id ? ui.missing : ''}</p><ul class="cs-index">${list}</ul><p><a href="./#case-studies">${ui.home}</a></p></div>`;
+        return;
+      }
+      const t = data[lang];
+      document.title = `${t.title.replace(/\.$/, '')} | Héctor Armenta`;
+      const meta = document.querySelector('meta[name="description"]');
+      if (meta) meta.setAttribute('content', `${t.subtitle}. ${t.snapshot[2][1]}`);
+
+      const blocks = data.layout.map((b) => {
+        if (b.img) return figure(data.images[b.img], ui, false);
+        const cls = `cs-row cs-row--tone-${b.tone || 0}${b.row.length === 1 ? ' cs-row--single' : ''}`;
+        return `<div class="${cls}">${b.row.map((k) => block(t.sections[k])).join('')}</div>`;
+      }).join('');
+
+      const i = casePageOrder.indexOf(id);
+      const prev = casePageOrder[(i - 1 + casePageOrder.length) % casePageOrder.length];
+      const next = casePageOrder[(i + 1) % casePageOrder.length];
+      const link = (k, label) => `<a href="case.html?id=${k}"><small>${label}</small><span>${esc(casePages[k][lang].title.replace(/\.$/, ''))}</span></a>`;
+
+      root.innerHTML = `
+        <article>
+          <header class="cs-head">
+            <p class="cs-head__kicker">${esc(t.kicker)}</p>
+            <h1 class="cs-head__title">${esc(t.title)}</h1>
+            <p class="cs-head__subtitle">${esc(t.subtitle)}</p>
+          </header>
+          <dl class="cs-snapshot">
+            ${t.snapshot.map(([l, v]) => `<div><dt>${esc(l)}</dt><dd>${md(v)}</dd></div>`).join('')}
+          </dl>
+          ${figure(data.images[data.hero], ui, true)}
+          ${blocks}
+        </article>
+        <nav class="cs-nav" aria-label="${lang === 'es' ? 'Otros casos' : 'Other case studies'}">
+          ${link(prev, ui.prev)}${link(next, ui.next)}
+        </nav>`;
+    }
+
+    window.toggleLang = function () {
+      lang = lang === 'en' ? 'es' : 'en';
+      localStorage.setItem('ha-lang', lang);
+      const url = new URL(location.href);
+      url.searchParams.delete('lang');
+      history.replaceState(null, '', url);
+      render();
+    };
+
+    render();
+  })();
+  </script>
+</body>
+</html>

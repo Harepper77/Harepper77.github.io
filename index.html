@@ -83,7 +83,7 @@
       <div class="cards-gallery">
         <div class="cards-grid" id="cards-track">
 
-          <article class="card card--featured" onclick="location.hash='case/impi'">
+          <article class="card card--featured" onclick="location.href='case.html?id=impi'">
             <div class="card__meta">
               <span class="card__kicker" data-i18n="work.c3.kicker">Government · IP Systems</span>
               <span class="card__year">2025 – 2026</span>
@@ -95,27 +95,27 @@
             </ul>
             <div class="card__footer">
               <span class="card__client" data-i18n="work.c3.client">Independent · México</span>
-              <a class="card__cta" href="#case/impi" data-i18n="work.cta" onclick="event.stopPropagation()">View case study →</a>
+              <a class="card__cta" href="case.html?id=impi" data-i18n="work.cta" onclick="event.stopPropagation()">View case study →</a>
             </div>
           </article>
 
-          <article class="card" onclick="location.hash='case/capstone'">
+          <article class="card" onclick="location.href='case.html?id=capstone'">
             <div class="card__meta">
               <span class="card__kicker" data-i18n="work.c1.kicker">Enterprise UX · Logistics</span>
               <span class="card__year">2022 – 2024</span>
             </div>
             <h3 data-i18n="work.c1.title">Capstone Logistics Platform</h3>
-            <p data-i18n="work.c1.desc">UX for Yard Management, a product of a US logistics company with thousands of daily operations: evolved its dashboards and redesigned key flows, with fewer support tickets, fewer billing complaints and more yards using it in Texas.</p>
+            <p data-i18n="work.c1.desc">UX for Managed Receiving and Yard Management at a US logistics company: turned screenshots into editable Figma components, caught up with development and earned a weekly UX call with the product owner.</p>
             <ul class="card__tags">
               <li>User Research</li><li>Design System</li><li>Storybook</li><li>Backlog Mgmt</li>
             </ul>
             <div class="card__footer">
               <span class="card__client" data-i18n="work.c1.client">Via Improving · Atlanta, USA</span>
-              <a class="card__cta" href="#case/capstone" data-i18n="work.cta" onclick="event.stopPropagation()">View case study →</a>
+              <a class="card__cta" href="case.html?id=capstone" data-i18n="work.cta" onclick="event.stopPropagation()">View case study →</a>
             </div>
           </article>
 
-          <article class="card" onclick="location.hash='case/iotfactory'">
+          <article class="card" onclick="location.href='case.html?id=iotfactory'">
             <div class="card__meta">
               <span class="card__kicker" data-i18n="work.iot.kicker">IoT · Operational Dashboards</span>
               <span class="card__year">2021 – 2026</span>
@@ -127,7 +127,40 @@
             </ul>
             <div class="card__footer">
               <span class="card__client" data-i18n="work.iot.client">Freelance · Remote, Mexico</span>
-              <a class="card__cta" href="#case/iotfactory" data-i18n="work.cta" onclick="event.stopPropagation()">View case study →</a>
+              <a class="card__cta" href="case.html?id=iotfactory" data-i18n="work.cta" onclick="event.stopPropagation()">View case study →</a>
+            </div>
+          </article>
+
+          <article class="card" onclick="location.href='case.html?id=sief'">
+            <div class="card__meta">
+              <span class="card__kicker" data-i18n="work.c5.kicker">Government · Electoral System</span>
+              <span class="card__year">2017 – 2018</span>
+            </div>
+            <h3 data-i18n="work.c5.title">SIEF — Electoral Tribunal of Mexico</h3>
+            <p data-i18n="work.c5.desc">Redesigned Mexico's federal electoral results system six months before the 2018 presidential elections, under strict legal rules and an unmovable deadline, and it is still used in every election.</p>
+            <ul class="card__tags">
+              <li>Gov UX</li><li>Research</li><li>High Stakes</li><li>Legislation</li>
+            </ul>
+            <div class="card__footer">
+              <span class="card__client" data-i18n="work.c5.client">TEPJF · CDMX, México</span>
+              <a class="card__cta" href="case.html?id=sief" data-i18n="work.cta" onclick="event.stopPropagation()">View case study →</a>
+            </div>
+          </article>
+
+          <!-- Electrolit oculto hasta tener los mockups móviles: quita el atributo hidden para mostrarlo -->
+          <article class="card" hidden onclick="location.href='case.html?id=electrolit'">
+            <div class="card__meta">
+              <span class="card__kicker" data-i18n="work.el.kicker">Design Sprint · Retail</span>
+              <span class="card__year">2022</span>
+            </div>
+            <h3 data-i18n="work.el.title">Electrolit — Research in a design sprint</h3>
+            <p data-i18n="work.el.desc">Five-day design sprint for the promoters who visit every store that sells Electrolit. I designed the manager questionnaire and led the user interviews; the client signed the development contract two months later.</p>
+            <ul class="card__tags">
+              <li>Design Sprint</li><li>Research</li><li>Mobile</li><li>Usability Testing</li>
+            </ul>
+            <div class="card__footer">
+              <span class="card__client" data-i18n="work.el.client">Via Improving · México</span>
+              <a class="card__cta" href="case.html?id=electrolit" data-i18n="work.cta" onclick="event.stopPropagation()">View case study →</a>
             </div>
           </article>
 
@@ -144,22 +177,6 @@
             <div class="card__footer">
               <span class="card__client" data-i18n="work.c4.client">Via Improving · Chicago, USA</span>
               <a class="card__cta" href="#case/delphian" data-i18n="work.cta" onclick="event.stopPropagation()">View case study →</a>
-            </div>
-          </article>
-
-          <article class="card" onclick="location.hash='case/sief'">
-            <div class="card__meta">
-              <span class="card__kicker" data-i18n="work.c5.kicker">Government · Electoral System</span>
-              <span class="card__year">2017 – 2018</span>
-            </div>
-            <h3 data-i18n="work.c5.title">SIEF — Electoral Tribunal of Mexico</h3>
-            <p data-i18n="work.c5.desc">Redesigned Mexico's federal electoral results system six months before the 2018 presidential elections, under strict legal rules and an unmovable deadline, and it is still used in every election.</p>
-            <ul class="card__tags">
-              <li>Gov UX</li><li>Research</li><li>High Stakes</li><li>Legislation</li>
-            </ul>
-            <div class="card__footer">
-              <span class="card__client" data-i18n="work.c5.client">TEPJF · CDMX, México</span>
-              <a class="card__cta" href="#case/sief" data-i18n="work.cta" onclick="event.stopPropagation()">View case study →</a>
             </div>
           </article>
 
@@ -410,7 +427,7 @@
       'work.label':'Selected work','work.h2':'Case studies',
       'work.intro':'Complex design challenges — high-stakes systems, real users, measurable outcomes.',
       'work.c1.kicker':'Enterprise UX · Logistics','work.c1.title':'Capstone Logistics Platform',
-      'work.c1.desc':'UX for Yard Management, a product of a US logistics company with thousands of daily operations: evolved its dashboards and redesigned key flows, with fewer support tickets, fewer billing complaints and more yards using it in Texas.',
+      'work.c1.desc':'UX for Managed Receiving and Yard Management at a US logistics company: turned screenshots into editable Figma components, caught up with development and earned a weekly UX call with the product owner.',
       'work.c1.client':'Via Improving · Atlanta, USA',
       'work.c2.kicker':'Mobile · Brand App','work.c2.title':'Electrolit Rep Tracker',
       'work.c2.desc':'Mobile app from scratch — research to tested prototype in 6 weeks. Tracked brand reps in the field with offline-first architecture.',
@@ -420,6 +437,7 @@
       'work.c3.client':'Independent · México',
       'work.c4.kicker':'IoT · UX + Product','work.c4.title':'Delphian Systems — StrongBox',
       'work.iot.kicker':'IoT · Operational Dashboards','work.iot.title':'IoT Factory — Yard management &amp; more','work.iot.desc':'Four years as the only designer of an IoT company: yard management, security and access control, and an MMA league platform, turning sensor data into dashboards people can act on.','work.iot.client':'Freelance · Remote, Mexico',
+      'work.el.kicker':'Design Sprint · Retail','work.el.title':'Electrolit — Research in a design sprint','work.el.desc':'Five-day design sprint for the promoters who visit every store that sells Electrolit. I designed the manager questionnaire and led the user interviews; the client signed the development contract two months later.','work.el.client':'Via Improving · México',
       'work.c4.desc':'Revitalized a residential IoT smart lock app after a failed development cycle. I started as UX designer and ended up writing user stories, prioritizing with the lead developer and reviewing features before the CTO\'s final approval.',
       'work.c4.client':'Via Improving · Chicago, USA',
       'work.c5.kicker':'Government · Electoral System','work.c5.title':'SIEF — Electoral Tribunal of Mexico',
@@ -467,7 +485,7 @@
       'work.label':'Trabajo seleccionado','work.h2':'Casos de estudio',
       'work.intro':'Retos de diseño complejos — sistemas de alto impacto, usuarios reales, resultados medibles.',
       'work.c1.kicker':'UX Empresarial · Logística','work.c1.title':'Plataforma Capstone Logistics',
-      'work.c1.desc':'UX para Yard Management, un producto de una empresa de logística en EE. UU. con miles de operaciones diarias: evolucioné sus dashboards y rediseñé flujos clave, con menos tickets de soporte, menos quejas de facturación y más patios usándolo en Texas.',
+      'work.c1.desc':'UX para Managed Receiving y Yard Management en una empresa de logística de EE. UU.: convertí capturas de pantalla en componentes editables de Figma, alcanzamos a desarrollo y el product owner creó una llamada semanal de UX.',
       'work.c1.client':'Vía Improving · Atlanta, EE. UU.',
       'work.c2.kicker':'Mobile · App de Marca','work.c2.title':'App Electrolit para Representantes',
       'work.c2.desc':'App móvil desde cero — investigación a prototipo probado en 6 semanas. Rastreo de representantes de campo con arquitectura offline-first.',
@@ -477,6 +495,7 @@
       'work.c3.client':'Independiente · México',
       'work.c4.kicker':'IoT · UX + Producto','work.c4.title':'Delphian Systems — StrongBox',
       'work.iot.kicker':'IoT · Dashboards operativos','work.iot.title':'IoT Factory — Gestión de patios y más','work.iot.desc':'Cuatro años como único diseñador de una empresa de IoT: gestión de patios, seguridad y control de accesos, y una plataforma para una liga de MMA, convirtiendo datos de sensores en dashboards para decidir.','work.iot.client':'Freelance · Remoto, México',
+      'work.el.kicker':'Design Sprint · Retail','work.el.title':'Electrolit — Investigación en un design sprint','work.el.desc':'Design sprint de cinco días para los promotores que visitan cada tienda donde se vende Electrolit. Diseñé el cuestionario a los gerentes y dirigí las entrevistas con usuarios; el cliente firmó el contrato de desarrollo dos meses después.','work.el.client':'Vía Improving · México',
       'work.c4.desc':'Revitalicé una app de cerraduras inteligentes para casas después de un ciclo de desarrollo fallido. Empecé como diseñador UX y terminé escribiendo historias de usuario, priorizando con el lead developer y revisando funcionalidades antes de la aprobación final del CTO.',
       'work.c4.client':'Vía Improving · Chicago, EE. UU.',
       'work.c5.kicker':'Gobierno · Sistema Electoral','work.c5.title':'SIEF — Tribunal Electoral de México',
@@ -664,8 +683,11 @@
     }
 
     // Cada caso tiene su propio enlace: harepper.me/#case/<id>
+    // Casos con página propia (case.html): los enlaces viejos #case/<id> se redirigen
+    const CASE_PAGES = ['impi', 'sief', 'capstone', 'iotfactory', 'electrolit'];
     function routeCS() {
       const m = location.hash.match(/^#case\/(\w+)$/);
+      if (m && CASE_PAGES.includes(m[1])) { location.replace('case.html?id=' + m[1]); return; }
       if (m && caseStudiesData[m[1]]) openCS(m[1]); else hideCS();
     }
     window.addEventListener('hashchange', () => {
